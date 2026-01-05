@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مصطفى الشريف - Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+:root {
+    --bg-dark: #0f2027;
+    --bg-light: #f5f5f5;
+    --text-dark: #fff;
+    --text-light: #0f2027;
+    --accent: #00bfff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Cairo', sans-serif; background: var(--bg-dark); color: var(--text-dark); scroll-behavior: smooth; transition: all 0.5s ease; overflow-x:hidden; }
+body.light-mode { background: var(--bg-light); color: var(--text-light); }
+nav { position: fixed; top:0; width:100%; background: rgba(15,32,39,0.9); display:flex; justify-content:center; padding:15px 0; z-index:1000; backdrop-filter: blur(10px); }
+nav a { margin:0 20px; color: var(--text-dark); text-decoration:none; font-weight:bold; transition: color 0.3s; }
+nav a:hover { color: var(--accent); }
+body.light-mode nav a { color: var(--text-light); }
+section { padding: 120px 20px; max-width:1000px; margin:auto; position:relative; }
+.hero { text-align:center; position:relative; animation: fadeIn 1.5s ease; overflow:hidden; }
+.hero h1 { font-size: 42px; margin-bottom:10px; }
+.hero p { font-size: 18px; opacity:0.85; }
+.hero .btn { margin-top:20px; padding:12px 25px; background: var(--accent); border:none; border-radius:25px; color:#fff; cursor:pointer; font-weight:bold; transition:0.3s; }
+.hero .btn:hover { background:#00e0ff; transform: scale(1.05); }
+.card { background: rgba(255,255,255,0.08); padding:25px; border-radius:16px; margin-top:30px; animation: fadeIn 1s ease; }
+.skills span { display:inline-block; background: rgba(255,255,255,0.15); padding:8px 14px; border-radius:20px; margin:5px; font-size:14px; cursor:pointer; transition: transform 0.3s; }
+.skills span:hover { transform: scale(1.2); }
+.progress-bar { position:relative; background: rgba(255,255,255,0.15); height:25px; border-radius:20px; margin:10px 0; overflow:hidden; }
+.progress-bar span { display:block; height:100%; border-radius:20px; background: var(--accent); width:0; text-align:right; padding-right:10px; line-height:25px; font-weight:bold; transition: width 1s ease-in-out; }
+.project-card { background: rgba(255,255,255,0.08); padding:15px; margin:10px 0; border-radius:12px; transition: transform 0.3s, background 0.3s; cursor:pointer; perspective: 1000px; }
+.project-card:hover { transform: rotateY(10deg) translateY(-5px); background: rgba(0,191,255,0.15); }
+#timeline ul { list-style:none; }
+#timeline li { padding:10px 0; border-left:3px solid var(--accent); margin-left:10px; padding-left:15px; opacity:0; transform:translateX(-20px); transition: all 0.6s ease; }
+.dark-toggle { position: fixed; top: 15px; right: 20px; background: var(--accent); color: #fff; padding:10px 15px; border:none; border-radius:20px; cursor:pointer; font-weight:bold; z-index:1001; }
+#contact a:hover { color: var(--accent); transform: scale(1.3); transition: all 0.3s; }
+body.light-mode #contact a { color: var(--text-light); }
+#particles-js { position: fixed; width: 100%; height: 100%; z-index: -1; top:0; left:0; }
+.scroll-top { position: fixed; bottom: 30px; right:30px; background: var(--accent); color: #fff; padding:10px 15px; border-radius:50%; cursor:pointer; display:none; font-size:18px; z-index:1001; }
+@keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+@media (max-width:768px){ nav a{margin:0 10px;} .hero h1{font-size:32px;} }
+</style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+<button class="dark-toggle" onclick="toggleDarkMode()">Toggle Mode</button>
+<button class="scroll-top" onclick="scrollToTop()">&#8679;</button>
+
+<nav>
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="hero" class="hero">
+    <h1 id="typed"></h1>
+    <p>طالب هندسة الأمن السيبراني | مستكشف الحاسوب والأنظمة</p>
+    <button class="btn" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">اعرف عني أكثر</button>
+</section>
+
+<section id="about" class="card">
+    <h2>عنّي</h2>
+    <p>أنا مصطفى الشريف، طالب هندسة الأمن السيبراني بجامعة الزهراوي. شغفي استكشاف عالم الحاسوب وتحليل الأنظمة والتطبيقات بعمق. أتعلم وأطبق عملياً لغات البرمجة، بناء البوتات، إدارة وتأمين المواقع، مع اهتمامي بالتفاصيل والجمال في كل شيء أقوم به. أعشق القطط لما تعكس الذكاء والفضول الذي يشبه أسلوبي التحليلي، وهواياتي تشمل أيضاً السيارات.</p>
+</section>
+
+<section id="skills" class="card">
+    <h2>المهارات</h2>
+    <div class="skills">
+        <span><i class="fas fa-shield-alt"></i> Cyber Security</span>
+        <span><i class="fas fa-code"></i> JavaScript</span>
+        <span><i class="fab fa-python"></i> Python</span>
+    </div>
+    <div>
+        <p>مهارات تقنية:</p>
+        <div class="progress-bar"><span style="width:90%">Cyber Security 90%</span></div>
+        <div class="progress-bar"><span style="width:70%">JavaScript 70%</span></div>
+        <div class="progress-bar"><span style="width:60%">Python 60%</span></div>
+    </div>
+</section>
+
+<section id="projects" class="card">
+    <h2>اهتماماتي / Projects</h2>
+    <div class="project-card" onclick="openModal('bot')">البوتات وطريقة إدارتها (2020)</div>
+    <div class="project-card" onclick="openModal('sites')">إدارة المواقع، تشفيرها وبنائها</div>
+    <div class="project-card" onclick="openModal('systems')">استكشاف الأنظمة والحوسبة</div>
+</section>
+
+<section id="timeline" class="card">
+    <h2>رحلتي التعليمية</h2>
+    <ul>
+        <li>2026: بدأت المرحلة الأولى لهندسة الأمن السيبراني - جامعة الزهراوي</li>
+        <li>2022: تعلم لغات البرمجة JavaScript وPython</li>
+        <li>2020: أول مشاريع البوتات وإدارة المواقع</li>
+    </ul>
+</section>
+
+<section id="contact" class="card">
+    <h2>تواصل معي</h2>
+    <div style="display:flex; gap:20px; font-size:24px; justify-content:center; margin-top:15px;">
+        <a href="https://instagram.com/zw_k" target="_blank" style="color:var(--text-dark);"><i class="fab fa-instagram"></i></a>
+        <a href="https://t.me/yxwrf" target="_blank" style="color:var(--text-dark);"><i class="fab fa-telegram"></i></a>
+    </div>
+</section>
+
+<div id="modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);justify-content:center;align-items:center;">
+    <div style="background:#0f2027;color:#fff;padding:20px;border-radius:16px;max-width:500px;position:relative;">
+        <span style="position:absolute;top:10px;right:15px;cursor:pointer;font-size:24px;" onclick="closeModal()">&times;</span>
+        <div id="modal-content"></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script>
+function toggleDarkMode(){ document.body.classList.toggle('light-mode'); }
+const typedText = 'مصطفى الشريف';
+let i=0;
+function typeWriter(){ if(i<typedText.length){ document.getElementById('typed').innerHTML += typedText.charAt(i); i++; setTimeout(typeWriter,100); }}
+typeWriter();
+window.addEventListener('load',()=>{ const bars=document.querySelectorAll('.progress-bar span'); bars.forEach(bar=>{ const width=bar.style.width; bar.style.width='0'; setTimeout(()=>{ bar.style.width=width; },200); }); });
+function openModal(type){ let content=''; if(type==='bot'){ content='<h3>البوتات وطريقة إدارتها (2020)</h3><p>دراسة البوتات وفهم آلية عملها وتحليلها لأغراض تعليمية.</p>'; } else if(type==='sites'){ content='<h3>إدارة المواقع وتشفيرها</h3><p>تعلمت بناء المواقع، إدارتها، وتأمينها من الثغرات.</p>'; } else if(type==='systems'){ content='<h3>استكشاف الأنظمة</h3><p>فهم الأنظمة واستكشاف كيفية عملها وتحليلها.</p>'; } document.getElementById('modal-content').innerHTML=content; document.getElementById('modal').style.display='flex'; }
+function closeModal(){ document.getElementById('modal').style.display='none'; }
+window.addEventListener('scroll',()=>{ document.querySelectorAll('#timeline li').forEach(li=>{ const rect=li.getBoundingClientRect(); if(rect.top<window.innerHeight-50){ li.style.opacity='1'; li.style.transform='translateX(0)'; } }); });
+window.addEventListener('scroll',()=>{ const btn=document.querySelector('.scroll-top'); if(window.scrollY>300){ btn.style.display='block'; }else{ btn.style.display='none'; }});
+function scrollToTop(){ window.scrollTo({top:0, behavior:'smooth'}); }
+particlesJS('particles-js', { "particles": { "number": {"value": 80}, "color": {"value": "#00bfff"}, "shape": {"type": "circle"}, "opacity": {"value":0.5}, "size": {"value":3}, "line_linked": {"enable":true, "distance":150, "color":"#00bfff", "opacity":0.4, "width":1}, "move": {"enable":true, "speed":2} } });
+</script>
+
+</body>
+</html>
